@@ -3,30 +3,160 @@
 @tailwind utilities;
 
 @layer base {
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-dark-900 text-gray-200 font-sans;
+    @apply bg-[#0b1120] text-gray-100 font-sans;
+    background-image:
+      radial-gradient(circle at top left, rgba(99,102,241,0.15), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(168,85,247,0.12), transparent 30%);
+    min-height: 100vh;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { @apply bg-dark-800; }
-  ::-webkit-scrollbar-thumb { @apply bg-dark-400 rounded-full; }
+
+  ::selection {
+    @apply bg-violet-500 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+    border-radius: 999px;
+  }
 }
 
 @layer components {
+
+  /* PRIMARY BUTTON */
+
   .btn-primary {
-    @apply bg-brand hover:bg-brand-dark text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors;
+    @apply px-5 py-2.5 rounded-xl font-semibold text-sm text-white;
+    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    box-shadow: 0 10px 25px rgba(99,102,241,0.35);
+    transition: all 0.3s ease;
   }
+
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(139,92,246,0.4);
+  }
+
+  /* SECONDARY BUTTON */
+
   .btn-ghost {
-    @apply bg-dark-700 hover:bg-dark-600 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-dark-500;
+    @apply px-5 py-2.5 rounded-xl text-sm font-medium text-gray-200 border border-white/10;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
   }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* CARD */
+
   .card {
-    @apply bg-dark-700 rounded-xl border border-dark-500 p-4;
+    @apply rounded-2xl p-5 border border-white/10;
+    background: rgba(17,24,39,0.7);
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 8px 32px rgba(0,0,0,0.35),
+      inset 0 1px 1px rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
   }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139,92,246,0.4);
+    box-shadow:
+      0 15px 40px rgba(139,92,246,0.15),
+      0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  /* INPUT */
+
   .input {
-    @apply bg-dark-700 border border-dark-500 rounded-lg px-3 py-2 text-sm text-gray-200 outline-none focus:border-brand transition-colors w-full;
+    @apply w-full px-4 py-3 rounded-xl text-sm text-white border border-white/10 outline-none;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
   }
+
+  .input::placeholder {
+    color: #94a3b8;
+  }
+
+  .input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 4px rgba(139,92,246,0.15);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* TAG */
+
   .tag {
-    @apply text-xs px-2 py-0.5 rounded-md font-medium;
+    @apply text-xs px-3 py-1 rounded-full font-semibold tracking-wide;
+    background: linear-gradient(135deg,#312e81,#7c3aed);
+    color: white;
+  }
+
+  /* GLASS NAVBAR */
+
+  .glass-nav {
+    @apply border-b border-white/10;
+    background: rgba(15,23,42,0.75);
+    backdrop-filter: blur(18px);
+  }
+
+  /* SECTION TITLE */
+
+  .section-title {
+    @apply text-2xl font-bold text-white mb-5;
+    letter-spacing: -0.5px;
+  }
+
+  /* GRID CARD */
+
+  .dashboard-grid {
+    @apply grid gap-5;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  }
+
+  /* ANIMATED CONTAINER */
+
+  .fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
